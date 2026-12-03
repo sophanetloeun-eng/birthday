@@ -1,0 +1,70 @@
+# cutie's big day 🎂
+
+A self-contained, single-page birthday website: a pastel cake with blow-out candles, a hand-written letter with a secret compartment, a wall of reasons, an animated photo-card carousel, six pop-able wish balloons, a scratch-off fortune, a hug button, a wrapped surprise, confetti, and a browser-generated music-box version of "Happy Birthday."
+
+No frameworks, no build step, and no third-party images or audio — just three main files, your local photos, and a few secrets.
+
+## Run it
+
+Open `index.html` in a browser. That's it.
+
+For the optional "blow for real" microphone feature, serve the folder over localhost (some browsers block microphone access on `file://`):
+
+```bash
+cd /Users/apple/Documents/birthday
+python3 -m http.server 8000
+```
+
+Then visit <http://localhost:8000>.
+
+## Personalize it
+
+- **Quickest way:** add a name to the URL:
+  `index.html?name=Sophie`
+
+  This updates the hero, the letter salutation, the footer, the page title, and the social preview title.
+
+- **Permanent way:** update the default name in all `.js-name` spans and the page and social-preview titles in `index.html`.
+
+- **Age counter:** change `BIRTH_DATE` near the top of `script.js` to the real birth date, in `YYYY-MM-DD` format. The card shows the age in years plus total days alive and refreshes automatically.
+- **Letter & reasons:** edit the copy directly in `index.html`.
+- **Photo carousel:** it uses all 18 photos in `photos/web/`. Replace a photo (or update its `src` in `index.html`) and update its caption and `alt` text. Photos display in portrait 3:4 cards.
+- **Surprise gift photo:** `photos/web/Messenger_creation_C1457EDF-61C0-436A-802E-F56DC8F16087.jpeg` is also used in the wrapped-present dialog.
+- **Balloon wishes:** edit the `wishes` array near the bottom of `script.js`.
+- **Birthday fortunes:** edit the `fortunes` array in `script.js`.
+- **Hidden notes:** the secret P.S. copy is in `index.html`; the gift-dialog copy and coupon are there too.
+- **Colors:** all colors live as custom properties at the top of `styles.css` (`--pink`, `--lilac`, `--butter`, `--mint`, etc.).
+
+## Music
+
+The soundtrack loops continuously until the sound toggle is turned off. It first looks for `music.mp3` in this folder; if present it plays that, otherwise it falls back to the built-in music-box melody. The little pop/sparkle sound effects are separate and still work.
+
+On page load the site tries to start the music immediately. Browsers usually block audible autoplay, so the top-right button pulses **“tap for music”** and the first tap/click/keypress starts it. The music keeps looping until you turn it off with the top-right button.
+
+The requested **“HBD Kmeng Toch”** track is in place as `music.mp3`. If you ever swap it, only use audio you have the right to share. If your file is `.m4a`, `.mp4`, or another name, change `backgroundSongUrl` near the audio section of `script.js`.
+
+## Nice things to try
+
+- Tap each candle flame — or press **Blow them out**.
+- Click **🎤 blow for real** and actually blow at your microphone (Chrome/Safari/Edge; permission is never requested until you click).
+- The music starts on first interaction (browser autoplay rules) and loops `music.mp3` or the built-in melody until you turn it off with the top-right toggle.
+- Swipe, use the arrow buttons, or focus the carousel and use ←/→ to browse the photos. The carousel advances every 3 seconds while in view; the **01/18 badge** pauses/resumes it, and hovering or keyboard-focusing the carousel also holds it still.
+- On desktop, move the mouse for a little sparkle trail and click anywhere for a ripple burst.
+- Pop all six balloons to unlock the bonus wish.
+- Scratch the gold card for a birthday fortune — then pull another one.
+- Send a hug (there is no hug limit).
+- **Secret #1:** click the wax seal on the letter for a hidden postscript.
+- **Secret #2:** open the wrapped gift beneath the finale for one last surprise.
+- **Secret #3:** type `cake` anywhere (or tap the `cake` word in the footer) for a tiny confetti secret.
+- Everything respects `prefers-reduced-motion` and works without JavaScript, apart from the interactive extras.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `index.html` | Structure and copy |
+| `styles.css` | The whole pastel-cake design |
+| `script.js` | Candles, mic detection, confetti, carousel, balloons, scratch-off fortune, hugs, secrets, music, personalization |
+| `photos/web/` | The 18 photos used by the carousel and gift dialog |
+
+Fonts are loaded from Google Fonts (Baloo 2, Quicksand, Caveat) with rounded system fallbacks.

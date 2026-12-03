@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, Ma Cutie Girl Ly Bunnarin! 🎂</title>
+  <meta name="description" content="A tiny, confetti-filled birthday corner of the internet, made just for you." />
+  <meta property="og:title" content="Happy Birthday, Ma Cutie Girl Ly Bunnarin! 🎂" />
+  <meta property="og:description" content="A tiny, confetti-filled birthday corner of the internet, made just for you." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FFF7F0" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js-ready");</script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="blob blob--pink"></div>
+    <div class="blob blob--lilac"></div>
+    <div class="blob blob--butter"></div>
+    <span class="floaty floaty--1">♡</span>
+    <span class="floaty floaty--2">✦</span>
+    <span class="floaty floaty--3">✿</span>
+    <span class="floaty floaty--4">✧</span>
+    <span class="floaty floaty--5">♡</span>
+  </div>
+
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to the celebration</a>
+
+  <header class="topbar">
+    <a href="#top" class="brand" aria-label="Back to the top">
+      <span class="brand-mark" aria-hidden="true">🎀</span>
+      <span>cutie's big day</span>
+    </a>
+    <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn music on">
+      <span class="sound-icon" aria-hidden="true">🔈</span>
+      <span class="sound-label">music off</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span aria-hidden="true">✦</span> a tiny internet party, just for you</p>
+        <h1 class="reveal">Happy birthday,<br />ma cutie girl<br /><span class="name js-name">Ly Bunnarin</span><span class="title-spark" aria-hidden="true">✧</span></h1>
+        <p class="lede reveal">May your day be as soft, sweet, and completely delightful as you are. (Impossible, but we tried.)</p>
+        <div class="hero-actions reveal">
+          <button id="wish-btn" class="btn btn--primary" type="button">Make a wish <span aria-hidden="true">✨</span></button>
+          <a class="btn btn--ghost" href="#letter">Read your letter <span aria-hidden="true">💌</span></a>
+        </div>
+        <p class="hero-hint reveal"><span class="arrow" aria-hidden="true">↳</span> psst… the candles are interactive</p>
+      </div>
+
+      <div class="cake-stage reveal">
+        <div class="cake-card" id="cake-card">
+          <div class="cake-wrap">
+            <div class="cake" id="cake" role="group" aria-label="A birthday cake with five candles">
+              <div class="cake-shadow" aria-hidden="true"></div>
+              <div class="plate" aria-hidden="true"></div>
+              <div class="tier tier--bottom" aria-hidden="true">
+                <div class="frosting"></div>
+              </div>
+              <div class="tier tier--top" aria-hidden="true">
+                <div class="frosting"></div>
+              </div>
+              <div class="cake-heart" aria-hidden="true">♥</div>
+              <div class="candles">
+                <button class="candle" type="button" aria-label="Blow out candle 1"><span class="flame" aria-hidden="true"></span></button>
+                <button class="candle" type="button" aria-label="Blow out candle 2"><span class="flame" aria-hidden="true"></span></button>
+                <button class="candle" type="button" aria-label="Blow out candle 3"><span class="flame" aria-hidden="true"></span></button>
+                <button class="candle" type="button" aria-label="Blow out candle 4"><span class="flame" aria-hidden="true"></span></button>
+                <button class="candle" type="button" aria-label="Blow out candle 5"><span class="flame" aria-hidden="true"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cake-ui">
+            <p class="cake-status" id="cake-status" aria-live="polite">Five candles, one very big wish.</p>
+            <div class="cake-buttons">
+              <button id="blow-btn" class="btn btn--small btn--primary" type="button">Blow them out <span aria-hidden="true">💨</span></button>
+              <button id="mic-btn" class="btn btn--tiny" type="button" aria-pressed="false">🎤 blow for real</button>
+            </div>
+            <p class="cake-tip" id="cake-tip">or tap each little flame</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section age-count" id="age-count" aria-labelledby="age-count-title">
+      <div class="age-count-card reveal" id="age-count-card">
+        <span class="age-count-doodle age-count-doodle--heart" aria-hidden="true">♡</span>
+        <span class="age-count-doodle age-count-doodle--spark" aria-hidden="true">✦</span>
+        <p class="eyebrow"><span aria-hidden="true">♥</span> a little birthday arithmetic</p>
+        <h2 id="age-count-title"><span class="js-name">Ly Bunnarin</span>, by the numbers</h2>
+        <p class="age-count-tally">
+          <span class="age-count-number" id="age-count-number">—</span>
+          <span class="age-count-unit" id="age-count-unit">years</span>
+        </p>
+        <p class="age-count-sub" id="age-count-since">counting every day of you.</p>
+      </div>
+      <noscript><p class="age-count-noscript">This little counter needs JavaScript. The birthday still counts.</p></noscript>
+    </section>
+
+    <section class="section letter-section" id="letter" aria-labelledby="letter-title">
+      <div class="section-head">
+        <p class="eyebrow">delivered by hand &amp; sealed with a kiss</p>
+        <h2 id="letter-title">A little letter for you</h2>
+      </div>
+
+      <article class="letter">
+        <span class="washi washi--left" aria-hidden="true"></span>
+        <span class="washi washi--right" aria-hidden="true"></span>
+        <div class="letter-body">
+          <p class="letter-dear">Dear <span class="js-name">Ly Bunnarin</span>,</p>
+          <p>If there were a Hall of Fame for being effortlessly adorable, you'd be in it twice — once for that smile, and once for the way you make everyone around you feel at home.</p>
+          <p>I hope this year is gentle with you. I hope it brings you little pockets of joy on ordinary Tuesdays, the kind of laughter that makes your cheeks hurt, and every single thing you've been quietly wishing for.</p>
+          <p>You are so loved — not just today, but on all the unphotographed days too.</p>
+          <p>Happy birthday, favorite human. Now go eat cake for breakfast. (I won't tell.)</p>
+          <p class="letter-sign">with all my love,<br /><span>always</span></p>
+        </div>
+        <button class="seal" id="seal" type="button" aria-expanded="false" aria-controls="secret-note" aria-label="Open the secret postscript">
+          <span aria-hidden="true">♥</span>
+        </button>
+      </article>
+
+      <p class="seal-hint"><span aria-hidden="true">↳</span> p.s. the wax seal is hiding something</p>
+      <aside class="secret-note" id="secret-note" aria-live="polite" hidden>
+        <span class="secret-note-tape" aria-hidden="true"></span>
+        <p class="secret-kicker">p.s. — you found the secret compartment</p>
+        <p class="secret-copy">Here's the part I almost didn't write down: you make ordinary life feel like a celebration. Every quiet Tuesday, every silly plan, every version of you — I'm so glad it's you. Happy birthday, favorite human. ♡</p>
+        <p class="secret-sign">— always, your biggest fan</p>
+      </aside>
+    </section>
+
+    <section class="section reasons" aria-labelledby="reasons-title">
+      <div class="section-head">
+        <p class="eyebrow">certified birthday facts</p>
+        <h2 id="reasons-title">A few of the million reasons</h2>
+        <p class="section-sub">Why today should honestly be an international holiday.</p>
+      </div>
+
+      <ul class="reason-grid">
+        <li class="reason-card" style="--card-bg:#FFE3EC; --rot:-1.4deg;">
+          <span class="reason-emoji" aria-hidden="true">😄</span>
+          <h3>that laugh</h3>
+          <p>It's the soundtrack of a good day. Instant serotonin, zero side effects.</p>
+        </li>
+        <li class="reason-card" style="--card-bg:#EDE4FF; --rot:1.2deg;">
+          <span class="reason-emoji" aria-hidden="true">💗</span>
+          <h3>that heart</h3>
+          <p>Softer than the frosting and somehow even bigger than the cake.</p>
+        </li>
+        <li class="reason-card" style="--card-bg:#FFF0C9; --rot:-0.8deg;">
+          <span class="reason-emoji" aria-hidden="true">🌷</span>
+          <h3>the little things</h3>
+          <p>You notice tiny details and make the whole world feel more interesting.</p>
+        </li>
+        <li class="reason-card" style="--card-bg:#DFF6EE; --rot:1.5deg;">
+          <span class="reason-emoji" aria-hidden="true">🫂</span>
+          <h3>the hugs</h3>
+          <p>Scientifically proven* to fix approximately everything. <em>(*by me)</em></p>
+        </li>
+        <li class="reason-card" style="--card-bg:#FFE5D5; --rot:-1.1deg;">
+          <span class="reason-emoji" aria-hidden="true">🤪</span>
+          <h3>the silly side</h3>
+          <p>Nobody does a 2 a.m. laugh spiral quite like you.</p>
+        </li>
+        <li class="reason-card" style="--card-bg:#DDEEFF; --rot:0.9deg;">
+          <span class="reason-emoji" aria-hidden="true">🌟</span>
+          <h3>being you</h3>
+          <p>One of one. The world couldn't handle a sequel.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section photo-section" id="memories" aria-labelledby="memories-title">
+      <div class="section-head">
+        <p class="eyebrow">a few frames worth keeping</p>
+        <h2 id="memories-title">The birthday camera roll</h2>
+        <p class="section-sub">A little slideshow of the kind of days that deserve a frame. Scroll, swipe, use the arrows, or tap the counter to pause the auto-play.</p>
+      </div>
+
+      <div class="photo-carousel reveal" id="photo-carousel" role="region" aria-roledescription="carousel" aria-label="Birthday memories">
+        <button class="carousel-counter" id="photo-autoplay" type="button" aria-pressed="true" aria-label="Pause automatic slideshow" title="Pause automatic slideshow">
+          <span id="photo-position">01</span>
+          <span class="carousel-counter-sep">/</span>
+          <span id="photo-total">18</span>
+          <span class="carousel-auto-icon" aria-hidden="true">❚❚</span>
+        </button>
+        <div class="photo-viewport" id="photo-viewport" tabindex="0" aria-label="Photo carousel. Use the left and right arrow keys to browse.">
+          <div class="photo-track" id="photo-track">
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="1 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/9382c007b20b9e9e82840f79901712e1_0.webp" alt="A woman smiles and makes peace signs behind a man taking a selfie outdoors." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">two peace signs, one selfie</span>
+                <span class="memory-note">frame 01 · sunny days</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="2 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/IMG20261102101146.jpg" alt="A woman naps with her eyes closed in the back seat of a car." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">the coziest car nap</span>
+                <span class="memory-note">frame 02 · sleepy travels</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="3 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_15F390F1-008F-40BA-8F3C-EFC07DB86AA4.jpeg" alt="A woman smiles among colorful flowers in a flower-filled room." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">in bloom</span>
+                <span class="memory-note">frame 03 · surrounded by flowers</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="4 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_188AC3A9-7326-4003-A6D5-534303C2E4D2.jpeg" alt="A woman poses beneath colorful lanterns at night." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">lantern-lit night</span>
+                <span class="memory-note">frame 04 · city lights</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="5 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_1F0F5CE3-CD30-4384-8090-4FE2031F7D6C.jpeg" alt="A woman with glasses cuddles a large plush bear." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">teddy bear approved</span>
+                <span class="memory-note">frame 05 · extra cuddles</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="6 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_3455FD45-4F1F-4856-885C-ED29EC3A518B.jpeg" alt="A woman poses by a rocky waterfall in a pink top and denim skirt." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">waterfall wanderer</span>
+                <span class="memory-note">frame 06 · a little adventure</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="7 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_48BBBFC5-081C-4001-974B-5055D661B79A.jpeg" alt="A woman and a man smile together in a nighttime selfie." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">a favorite selfie duo</span>
+                <span class="memory-note">frame 07 · good company</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="8 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_4BDC7C50-38CC-493B-88B0-B3F90EE66517.jpeg" alt="A woman in a red top and cream trousers poses on a wooden staircase." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">staircase style</span>
+                <span class="memory-note">frame 08 · outfit of the day</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="9 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_5A378C89-5BA0-4D9A-B336-B54FEC61BC5D.jpeg" alt="A woman in a black T-shirt and red pants smiles under colorful night lights." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">under the night lights</span>
+                <span class="memory-note">frame 09 · evening glow</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="10 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_5EF6F306-C811-4805-B35A-09E419259D06.jpeg" alt="A close-up selfie of a woman smiling at the camera." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">that smile</span>
+                <span class="memory-note">frame 10 · close-up cuteness</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="11 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_7B850514-30D3-4A92-AB22-5D84376C93C4.jpeg" alt="A woman sits in a hanging egg chair in a leafy garden." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">swing sets &amp; sunshine</span>
+                <span class="memory-note">frame 11 · soft afternoons</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="12 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_841C66C1-679F-4DC8-9586-012DF46AFBDB.jpeg" alt="A woman takes a selfie while an older man hugs her." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">a warm family hug</span>
+                <span class="memory-note">frame 12 · loved always</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="13 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_A7799BF8-3D06-409E-8D85-E02FDC106C76.jpeg" alt="A woman smiles beside a waterfall in a green forest." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">chasing waterfalls</span>
+                <span class="memory-note">frame 13 · the adventure</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="14 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_A7D2E4AE-82AE-4A3B-B722-D4BDC6C2BCC5.jpeg" alt="A woman takes a mirror selfie in a blue top." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">mirror moment</span>
+                <span class="memory-note">frame 14 · feeling cute</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="15 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_B1775C0F-011A-4A1D-B141-8DCAD6D2EF0C.jpeg" alt="A woman in red pants poses beneath glowing lanterns at night." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">lanterns all around</span>
+                <span class="memory-note">frame 15 · bright nights</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="16 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_C1457EDF-61C0-436A-802E-F56DC8F16087.jpeg" alt="A woman wearing glasses and earbuds takes a close-up selfie while holding keys." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">ready for the next little adventure</span>
+                <span class="memory-note">frame 16 · keys in hand</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="17 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_DE812D54-F881-43A1-81B0-776BB21C92E6.jpeg" alt="A woman in a red top, black skirt, and wide-brimmed hat poses on a staircase." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">main-character energy</span>
+                <span class="memory-note">frame 17 · that outfit</span>
+              </figcaption>
+            </figure>
+            <figure class="memory-card" role="group" aria-roledescription="slide" aria-label="18 of 18">
+              <span class="photo-tape" aria-hidden="true"></span>
+              <div class="photo-frame">
+                <img src="photos/web/Messenger_creation_E7314EBC-16F0-4DD7-AEFB-4DD6EA08465E.jpeg" alt="A woman in a gray outfit sits in a hanging garden chair." width="900" height="1200" loading="lazy" decoding="async" />
+              </div>
+              <figcaption>
+                <span class="memory-caption">a little garden daydream</span>
+                <span class="memory-note">frame 18 · breezy afternoons</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="photo-prev" type="button" aria-label="Previous photo">
+            <span aria-hidden="true">←</span>
+          </button>
+          <button class="carousel-btn" id="photo-next" type="button" aria-label="Next photo">
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+        <p class="sr-only" id="photo-status" aria-live="polite">Photo 1 of 18</p>
+      </div>
+    </section>
+
+    <section class="section balloon-section" aria-labelledby="balloons-title">
+      <div class="section-head">
+        <p class="eyebrow">one wish per balloon</p>
+        <h2 id="balloons-title">Pop a balloon, catch a wish</h2>
+        <p class="section-sub">There are six, because five felt stingy.</p>
+      </div>
+
+      <div class="balloon-garden" id="balloon-garden" role="group" aria-label="Six balloons holding birthday wishes"></div>
+
+      <div class="wish-board" id="wish-board">
+        <p class="wish-empty" id="wish-empty">the wishes are waiting inside…</p>
+        <div class="wish-notes" id="wish-notes" aria-live="polite"></div>
+      </div>
+      <p class="wish-progress" id="wish-progress" aria-live="polite">0 of 6 wishes released</p>
+      <noscript><p class="noscript">Turn on JavaScript for the balloons, candles, and confetti. The birthday love still counts, though.</p></noscript>
+    </section>
+
+    <section class="section scratch-section" aria-labelledby="scratch-title">
+      <div class="section-head">
+        <p class="eyebrow">one last lucky thing</p>
+        <h2 id="scratch-title">Scratch off your birthday fortune</h2>
+        <p class="section-sub">Use a finger or mouse. Something good is hiding underneath.</p>
+      </div>
+
+      <div class="scratch-wrap reveal" id="scratch-card">
+        <div class="scratch-message" id="scratch-message" aria-live="polite">
+          <span class="scratch-kicker">your birthday fortune</span>
+          <p class="scratch-text" id="scratch-text">A year of soft mornings, loud laughs, and always getting the last slice.</p>
+          <span class="scratch-sign">— the birthday oracle</span>
+        </div>
+        <canvas class="scratch-canvas" id="scratch-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="scratch-actions">
+        <button class="btn btn--small btn--ghost" id="scratch-reveal" type="button">No scratching? Reveal it</button>
+        <button class="btn btn--small btn--primary" id="scratch-reset" type="button" hidden>Another fortune <span aria-hidden="true">✦</span></button>
+      </div>
+    </section>
+
+    <section class="section finale" aria-labelledby="finale-title">
+      <div class="finale-card">
+        <span class="finale-doodle finale-doodle--one" aria-hidden="true">✦</span>
+        <span class="finale-doodle finale-doodle--two" aria-hidden="true">♡</span>
+        <p class="eyebrow">last but not least</p>
+        <h2 id="finale-title">You deserve the whole world.<br />Here's a pocket-sized piece of it.</h2>
+        <p class="section-sub">Have the softest, silliest, most wonderful year yet. I'll be here cheering the whole time.</p>
+        <button id="hug-btn" class="btn btn--primary btn--big" type="button">Send a birthday hug <span aria-hidden="true">🫂</span></button>
+        <p class="hug-status" id="hug-status" aria-live="polite">hugs sent: 0</p>
+      </div>
+
+      <div class="gift-surprise">
+        <p class="gift-invite">wait… there's one more thing under the confetti</p>
+        <button class="gift-box" id="gift-box" type="button" aria-haspopup="dialog" aria-controls="surprise-dialog" aria-label="Open your surprise gift">
+          <span class="gift-box-body" aria-hidden="true"></span>
+          <span class="gift-box-lid" aria-hidden="true"></span>
+          <span class="gift-box-ribbon" aria-hidden="true"></span>
+          <span class="gift-box-bow" aria-hidden="true">🎀</span>
+          <span class="gift-box-label">open me</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made with <span class="footer-heart" aria-hidden="true">♥</span>, glitter &amp; an unreasonable amount of frosting.</p>
+    <p class="footer-small">Happy birthday, <span class="js-name">Ly Bunnarin</span>. Today and always. <span id="year"></span></p>
+    <p class="footer-secret">psst… tap or type <button class="footer-secret-key" id="cake-trigger" type="button" aria-label="Reveal a tiny birthday secret">cake</button></p>
+  </footer>
+
+  <div class="secret-toast" id="secret-toast" role="status" aria-live="polite" hidden>
+    <span class="secret-toast-icon" aria-hidden="true">🍰</span>
+    <span>Secret unlocked: you're the sweetest part of the cake.</span>
+  </div>
+
+  <dialog class="surprise-dialog" id="surprise-dialog" aria-labelledby="surprise-title">
+    <button class="dialog-close" id="surprise-close" type="button" aria-label="Close the surprise">×</button>
+    <div class="surprise-inner">
+      <figure class="surprise-photo">
+        <span class="surprise-photo-tape" aria-hidden="true"></span>
+        <img src="photos/web/Messenger_creation_C1457EDF-61C0-436A-802E-F56DC8F16087.jpeg" alt="A woman wearing glasses and earbuds takes a close-up selfie while holding keys." width="900" height="1200" loading="lazy" decoding="async" />
+        <figcaption>caught being cute, again</figcaption>
+      </figure>
+      <div class="surprise-copy">
+        <p class="eyebrow">the actual last surprise</p>
+        <h2 id="surprise-title">A whole extra year of us.</h2>
+        <p>You didn't think I'd let the surprises stop at the letter, did you? The real present is another year of inside jokes, snack runs, ordinary Tuesdays, and me showing up for you. You're my favorite part of every day.</p>
+        <div class="surprise-coupon">
+          <p class="coupon-kicker">this coupon entitles you to</p>
+          <p class="coupon-main">one adventure of your choice</p>
+          <p class="coupon-fine">no expiry · unlimited snacks · no refunds</p>
+        </div>
+        <button class="btn btn--primary btn--small" id="surprise-hug" type="button">claim a hug <span aria-hidden="true">🫂</span></button>
+        <p class="surprise-sign">— always, your biggest fan</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
