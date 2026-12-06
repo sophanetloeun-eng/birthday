@@ -29,6 +29,7 @@ Then visit <http://localhost:8000>.
 - **Age counter:** change `BIRTH_DATE` near the top of `script.js` to the real birth date, in `YYYY-MM-DD` format. The card shows the age in years plus total days alive and refreshes automatically.
 - **Letter:** edit the copy directly in `index.html`.
 - **Photo carousel:** it uses all 18 photos in `photos/web/`. Replace a photo (or update its `src` in `index.html`) and update its caption and `alt` text. Photos display in portrait 3:4 cards.
+- **Featured photo:** `photos/photo_2026-12-06_12-57-19.jpg` appears as the centered photo card below the hero.
 - **Surprise gift photos:** the wrapped-present dialog randomly selects from all 18 carousel photos each time it opens and avoids immediate repeats. The HTML fallback uses `photos/web/Messenger_creation_C1457EDF-61C0-436A-802E-F56DC8F16087.jpeg`.
 - **Balloon wishes:** edit the `wishes` array near the bottom of `script.js`.
 - **Birthday fortunes:** edit the `fortunes` array in `script.js`.

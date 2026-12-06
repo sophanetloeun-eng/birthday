@@ -10,6 +10,12 @@
   const root = document.documentElement;
   root.classList.add("js-ready");
 
+  const letterSection = document.getElementById("letter");
+  const photoSection = document.getElementById("memories");
+  if (letterSection && photoSection) {
+    letterSection.before(photoSection);
+  }
+
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* -------------------------------------------------------
