@@ -28,9 +28,9 @@ Then visit <http://localhost:8000>.
 
 - **Age counter:** change `BIRTH_DATE` near the top of `script.js` to the real birth date, in `YYYY-MM-DD` format. The card shows the age in years plus total days alive and refreshes automatically.
 - **Letter:** edit the copy directly in `index.html`.
-- **Photo carousel:** it uses all 18 photos in `photos/web/`. Replace a photo (or update its `src` in `index.html`) and update its caption and `alt` text. Photos display in portrait 3:4 cards.
+- **Photo carousel:** it uses all 13 photos in `photos/web/`. Replace a photo (or update its `src` in `index.html`) and update its caption and `alt` text. Photos display in portrait 3:4 cards.
 - **Featured photo:** `photos/photo_2026-12-06_12-57-19.jpg` appears as the centered photo card below the hero.
-- **Surprise gift photos:** the wrapped-present dialog randomly selects from all 18 carousel photos each time it opens and avoids immediate repeats. The HTML fallback uses `photos/web/Messenger_creation_C1457EDF-61C0-436A-802E-F56DC8F16087.jpeg`.
+- **Surprise gift photos:** the wrapped-present dialog randomly selects from all 13 carousel photos each time it opens and avoids immediate repeats. The HTML fallback uses `photos/web/Messenger_creation_C1457EDF-61C0-436A-802E-F56DC8F16087.jpeg`.
 - **Balloon wishes:** edit the `wishes` array near the bottom of `script.js`.
 - **Birthday fortunes:** edit the `fortunes` array in `script.js`.
 - **Hidden notes:** the secret P.S. copy is in `index.html`; the gift-dialog copy and coupon are there too.
@@ -50,7 +50,7 @@ The requested **“HBD Kmeng Toch”** track is in place as `music.mp3`. If you 
 - Tap the cartoon meadow and the girl, bunny, and balloon jump into a little dance. Everything in the scene — clouds, glasses-blink, balloon sway, butterfly, flowers — is hand-built SVG, no images.
 - Click **🎤 blow for real** and actually blow at your microphone (Chrome/Safari/Edge; permission is never requested until you click).
 - The music starts on first interaction (browser autoplay rules) and loops `music.mp3` or the built-in melody until you turn it off with the top-right toggle.
-- Swipe, use the arrow buttons, or focus the carousel and use ←/→ to browse the photos. The carousel advances every 3 seconds while in view; the **01/18 badge** pauses/resumes it, and hovering or keyboard-focusing the carousel also holds it still.
+- The carousel starts on photo 2, then advances every 3 seconds while in view. Swipe, use the arrow buttons, or focus it and use ←/→ to browse; the **02/13 badge** pauses/resumes autoplay, and hovering or keyboard-focusing the carousel also holds it still.
 - On desktop, move the mouse for a little sparkle trail and click anywhere for a ripple burst.
 - Pop all six balloons to unlock the bonus wish.
 - Scratch the gold card for a birthday fortune — then pull another one.
@@ -69,6 +69,6 @@ The requested **“HBD Kmeng Toch”** track is in place as `music.mp3`. If you 
 | `index.html` | Structure and copy |
 | `styles.css` | The whole pastel-cake design |
 | `script.js` | Candles, mic detection, confetti, cartoon meadow, carousel, balloons, scratch-off fortune, hugs, secrets, music, personalization |
-| `photos/web/` | The 18 photos used by the carousel and gift dialog |
+| `photos/web/` | The 13 photos used by the carousel and gift dialog |
 
 Fonts are loaded from Google Fonts (Baloo 2, Quicksand, Caveat) with rounded system fallbacks.
