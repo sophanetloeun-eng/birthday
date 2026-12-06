@@ -1079,7 +1079,7 @@
   const photoAutoplay = document.getElementById("photo-autoplay");
   const carouselAutoIcon = photoAutoplay ? photoAutoplay.querySelector(".carousel-auto-icon") : null;
   const memoryCards = photoTrack ? Array.from(photoTrack.querySelectorAll(".memory-card")) : [];
-  const startingMemoryIndex = Math.min(1, Math.max(0, memoryCards.length - 1));
+  const startingMemoryIndex = Math.min(6, Math.max(0, memoryCards.length - 1));
   const memoryCaptions = memoryCards.map((card) => {
     const caption = card.querySelector(".memory-caption");
     return caption ? caption.textContent.trim() : "A birthday memory";

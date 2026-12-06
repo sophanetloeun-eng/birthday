@@ -50,7 +50,7 @@ The requested **“HBD Kmeng Toch”** track is in place as `music.mp3`. If you 
 - Tap the cartoon meadow and the girl, bunny, and balloon jump into a little dance. Everything in the scene — clouds, glasses-blink, balloon sway, butterfly, flowers — is hand-built SVG, no images.
 - Click **🎤 blow for real** and actually blow at your microphone (Chrome/Safari/Edge; permission is never requested until you click).
 - The music starts on first interaction (browser autoplay rules) and loops `music.mp3` or the built-in melody until you turn it off with the top-right toggle.
-- The carousel starts on photo 2, then advances every 3 seconds while in view. Swipe, use the arrow buttons, or focus it and use ←/→ to browse; the **02/13 badge** pauses/resumes autoplay, and hovering or keyboard-focusing the carousel also holds it still.
+- The carousel starts on photo 7, then advances every 3 seconds while in view. Swipe, use the arrow buttons, or focus it and use ←/→ to browse; the **07/13 badge** pauses/resumes autoplay, and hovering or keyboard-focusing the carousel also holds it still.
 - On desktop, move the mouse for a little sparkle trail and click anywhere for a ripple burst.
 - Pop all six balloons to unlock the bonus wish.
 - Scratch the gold card for a birthday fortune — then pull another one.
