@@ -1,6 +1,6 @@
 # cutie's big day 🎂
 
-A self-contained, single-page birthday website: a pastel cake with blow-out candles, a hand-written letter with a secret compartment, a wall of reasons, an animated photo-card carousel, six pop-able wish balloons, a scratch-off fortune, a hug button, a wrapped surprise, confetti, and a browser-generated music-box version of "Happy Birthday."
+A self-contained, single-page birthday website: a pastel cake with blow-out candles, a hand-drawn cartoon meadow that dances when tapped, a hand-written letter with a secret compartment, an animated photo-card carousel, six pop-able wish balloons, a scratch-off fortune, a hug button, a wrapped surprise, confetti, and a browser-generated music-box version of "Happy Birthday."
 
 No frameworks, no build step, and no third-party images or audio — just three main files, your local photos, and a few secrets.
 
@@ -27,9 +27,9 @@ Then visit <http://localhost:8000>.
 - **Permanent way:** update the default name in all `.js-name` spans and the page and social-preview titles in `index.html`.
 
 - **Age counter:** change `BIRTH_DATE` near the top of `script.js` to the real birth date, in `YYYY-MM-DD` format. The card shows the age in years plus total days alive and refreshes automatically.
-- **Letter & reasons:** edit the copy directly in `index.html`.
+- **Letter:** edit the copy directly in `index.html`.
 - **Photo carousel:** it uses all 18 photos in `photos/web/`. Replace a photo (or update its `src` in `index.html`) and update its caption and `alt` text. Photos display in portrait 3:4 cards.
-- **Surprise gift photo:** `photos/web/Messenger_creation_C1457EDF-61C0-436A-802E-F56DC8F16087.jpeg` is also used in the wrapped-present dialog.
+- **Surprise gift photos:** the wrapped-present dialog randomly selects from all 18 carousel photos each time it opens and avoids immediate repeats. The HTML fallback uses `photos/web/Messenger_creation_C1457EDF-61C0-436A-802E-F56DC8F16087.jpeg`.
 - **Balloon wishes:** edit the `wishes` array near the bottom of `script.js`.
 - **Birthday fortunes:** edit the `fortunes` array in `script.js`.
 - **Hidden notes:** the secret P.S. copy is in `index.html`; the gift-dialog copy and coupon are there too.
@@ -46,6 +46,7 @@ The requested **“HBD Kmeng Toch”** track is in place as `music.mp3`. If you 
 ## Nice things to try
 
 - Tap each candle flame — or press **Blow them out**.
+- Tap the cartoon meadow and the girl, bunny, and balloon jump into a little dance. Everything in the scene — clouds, glasses-blink, balloon sway, butterfly, flowers — is hand-built SVG, no images.
 - Click **🎤 blow for real** and actually blow at your microphone (Chrome/Safari/Edge; permission is never requested until you click).
 - The music starts on first interaction (browser autoplay rules) and loops `music.mp3` or the built-in melody until you turn it off with the top-right toggle.
 - Swipe, use the arrow buttons, or focus the carousel and use ←/→ to browse the photos. The carousel advances every 3 seconds while in view; the **01/18 badge** pauses/resumes it, and hovering or keyboard-focusing the carousel also holds it still.
@@ -56,6 +57,8 @@ The requested **“HBD Kmeng Toch”** track is in place as `music.mp3`. If you 
 - **Secret #1:** click the wax seal on the letter for a hidden postscript.
 - **Secret #2:** open the wrapped gift beneath the finale for one last surprise.
 - **Secret #3:** type `cake` anywhere (or tap the `cake` word in the footer) for a tiny confetti secret.
+- **Bonus surprises:** tap **Reveal another tiny surprise** beneath the gift to cycle through extra birthday notes.
+- Open the wrapped gift again to reveal another random photo, caption, and accessible description.
 - Everything respects `prefers-reduced-motion` and works without JavaScript, apart from the interactive extras.
 
 ## Files
@@ -64,7 +67,7 @@ The requested **“HBD Kmeng Toch”** track is in place as `music.mp3`. If you 
 | --- | --- |
 | `index.html` | Structure and copy |
 | `styles.css` | The whole pastel-cake design |
-| `script.js` | Candles, mic detection, confetti, carousel, balloons, scratch-off fortune, hugs, secrets, music, personalization |
+| `script.js` | Candles, mic detection, confetti, cartoon meadow, carousel, balloons, scratch-off fortune, hugs, secrets, music, personalization |
 | `photos/web/` | The 18 photos used by the carousel and gift dialog |
 
 Fonts are loaded from Google Fonts (Baloo 2, Quicksand, Caveat) with rounded system fallbacks.

@@ -1767,6 +1767,46 @@
   const surpriseDialog = document.getElementById("surprise-dialog");
   const surpriseClose = document.getElementById("surprise-close");
   const surpriseHug = document.getElementById("surprise-hug");
+  const surprisePhotoImage = surpriseDialog ? surpriseDialog.querySelector(".surprise-photo img") : null;
+  const surprisePhotoCaption = surpriseDialog
+    ? surpriseDialog.querySelector(".surprise-photo figcaption")
+    : null;
+  let surprisePhotoIndex = -1;
+  const extraSurpriseButton = document.getElementById("extra-surprise-button");
+  const extraSurpriseNote = document.getElementById("extra-surprise-note");
+  const extraSurpriseMessages = [
+    "A little bonus: today's first slice of cake is officially yours. 🎂",
+    "Secret permission: your birthday celebration can last all week. ✨",
+    "Plot twist: somebody's favorite part of every day is you. ♡",
+    "One bonus coupon: a snack run of your choice, no expiry. 🍓",
+  ];
+  let extraSurpriseIndex = 0;
+
+  function showRandomSurprisePhoto() {
+    if (!surprisePhotoImage || memoryCards.length === 0) return;
+
+    const photoCount = memoryCards.length;
+    let nextIndex = Math.floor(Math.random() * photoCount);
+    if (photoCount > 1 && nextIndex === surprisePhotoIndex) {
+      nextIndex = (nextIndex + 1 + Math.floor(Math.random() * (photoCount - 1))) % photoCount;
+    }
+    surprisePhotoIndex = nextIndex;
+
+    const nextCard = memoryCards[surprisePhotoIndex];
+    const nextImage = nextCard.querySelector(".photo-frame img");
+    const nextCaption = nextCard.querySelector(".memory-caption");
+
+    if (!nextImage) {
+      console.error("A birthday memory card is missing its photo.");
+      return;
+    }
+
+    surprisePhotoImage.src = nextImage.getAttribute("src");
+    surprisePhotoImage.alt = nextImage.alt;
+    if (surprisePhotoCaption && nextCaption) {
+      surprisePhotoCaption.textContent = nextCaption.textContent.trim();
+    }
+  }
 
   function closeSurprise() {
     if (!surpriseDialog) return;
@@ -1779,6 +1819,8 @@
       if (surpriseHug) {
         surpriseHug.innerHTML = 'claim a hug <span aria-hidden="true">🫂</span>';
       }
+
+      showRandomSurprisePhoto();
 
       if (typeof surpriseDialog.showModal === "function") surpriseDialog.showModal();
       else surpriseDialog.setAttribute("open", "");
@@ -1803,6 +1845,20 @@
       surpriseHug.classList.remove("hug-pop");
       void surpriseHug.offsetWidth;
       surpriseHug.classList.add("hug-pop");
+      sfxSparkle();
+    });
+  }
+
+  if (extraSurpriseButton && extraSurpriseNote) {
+    extraSurpriseButton.addEventListener("click", () => {
+      extraSurpriseNote.textContent = extraSurpriseMessages[extraSurpriseIndex];
+      extraSurpriseNote.hidden = false;
+      extraSurpriseButton.setAttribute("aria-expanded", "true");
+      extraSurpriseIndex = (extraSurpriseIndex + 1) % extraSurpriseMessages.length;
+      burstAt(extraSurpriseButton, 24, {
+        speed: 6,
+        colors: ["#FF6F91", "#FF9DB8", "#FFD66B", "#B79CED"],
+      });
       sfxSparkle();
     });
   }
@@ -1865,6 +1921,71 @@
       showSecretToast();
     }
   });
+
+  /* -------------------------------------------------------
+     The cartoon meadow
+     ------------------------------------------------------- */
+  const cartoonScene = document.getElementById("cartoon-scene");
+  const cartoonHearts = document.getElementById("cartoon-hearts");
+
+  if (cartoonScene && cartoonHearts) {
+    const cartoonStatus = document.getElementById("cartoon-status");
+    const heartGlyphs = ["♥", "♡", "✦", "✿"];
+    const heartColors = ["#FF6F91", "#FF9DB8", "#B79CED", "#F2B233", "#31BFA0"];
+    let cartoonTimer = null;
+
+    const spawnCartoonHearts = (count) => {
+      if (reducedMotion.matches) return;
+      for (let i = 0; i < count; i += 1) {
+        const heart = document.createElement("span");
+        heart.className = "cartoon-heart";
+        heart.setAttribute("aria-hidden", "true");
+        heart.textContent = heartGlyphs[(Math.random() * heartGlyphs.length) | 0];
+        heart.style.setProperty("--x", `${12 + Math.random() * 76}%`);
+        heart.style.setProperty("--y", `${16 + Math.random() * 30}%`);
+        heart.style.setProperty("--dx", `${(Math.random() - 0.5) * 70}px`);
+        heart.style.setProperty("--rise", `${70 + Math.random() * 90}px`);
+        heart.style.setProperty("--rot", `${(Math.random() - 0.5) * 70}deg`);
+        heart.style.setProperty("--size", `${(0.9 + Math.random() * 0.8).toFixed(2)}rem`);
+        heart.style.setProperty("--dur", `${(1.2 + Math.random() * 0.7).toFixed(2)}s`);
+        heart.style.setProperty("--c", heartColors[(Math.random() * heartColors.length) | 0]);
+        cartoonHearts.appendChild(heart);
+        window.setTimeout(() => heart.remove(), 2100);
+      }
+    };
+
+    const dance = () => {
+      cartoonScene.classList.remove("is-dancing");
+      void cartoonScene.offsetWidth;
+      cartoonScene.classList.add("is-dancing");
+      spawnCartoonHearts(9);
+      sfxSparkle();
+      if (cartoonStatus) cartoonStatus.textContent = "The birthday cartoon is dancing!";
+
+      window.clearTimeout(cartoonTimer);
+      cartoonTimer = window.setTimeout(() => {
+        cartoonScene.classList.remove("is-dancing");
+      }, 2000);
+    };
+
+    cartoonScene.addEventListener("click", dance);
+
+    if ("IntersectionObserver" in window && !reducedMotion.matches) {
+      const cartoonObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            cartoonObserver.disconnect();
+            window.setTimeout(() => {
+              if (!cartoonScene.classList.contains("is-dancing")) spawnCartoonHearts(5);
+            }, 900);
+          });
+        },
+        { threshold: 0.55 }
+      );
+      cartoonObserver.observe(cartoonScene);
+    }
+  }
 
   /* -------------------------------------------------------
      A little sparkle under the cursor

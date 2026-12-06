@@ -118,11 +118,27 @@ button {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background-image: radial-gradient(rgba(71, 43, 56, 0.1) 1px, transparent 1px);
   background-size: 26px 26px;
   opacity: 0.3;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
   mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 18% 26%, rgba(255, 157, 184, 0.2), transparent 30%),
+    radial-gradient(ellipse at 82% 34%, rgba(198, 178, 242, 0.22), transparent 28%),
+    radial-gradient(ellipse at 56% 84%, rgba(255, 223, 142, 0.18), transparent 32%);
+  filter: blur(24px);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: skyGlow 26s ease-in-out infinite alternate;
 }
 
 .blob {
@@ -1185,67 +1201,6 @@ h2 {
   transform: rotate(-1.5deg);
 }
 
-/* ---------- reasons ---------- */
-
-.reason-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(16px, 2.4vw, 26px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.reason-card {
-  position: relative;
-  padding: 1.7rem 1.6rem 1.6rem;
-  border: 1.5px solid rgba(71, 43, 56, 0.12);
-  border-radius: 28px;
-  background: var(--card-bg, #FFE3EC);
-  box-shadow: 5px 6px 0 rgba(71, 43, 56, 0.1);
-  transform: rotate(var(--rot, 0deg));
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.reason-card:hover {
-  transform: rotate(0deg) translateY(-6px);
-  box-shadow: 8px 12px 0 rgba(71, 43, 56, 0.1);
-}
-
-.reason-emoji {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  margin-bottom: 1rem;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.68);
-  box-shadow: 0 2px 0 rgba(71, 43, 56, 0.08);
-  font-size: 1.7rem;
-  transform: rotate(-4deg);
-}
-
-.reason-card h3 {
-  margin: 0 0 0.4rem;
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-
-.reason-card p {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-.reason-card em {
-  opacity: 0.8;
-}
-
 /* ---------- photo carousel ---------- */
 
 .photo-section {
@@ -2072,6 +2027,29 @@ h2 {
   transform: translateX(-50%);
 }
 
+.extra-surprise {
+  max-width: 420px;
+  margin: 0.25rem auto 0;
+  padding: 0 1rem;
+}
+
+.extra-surprise-note {
+  margin: 0.9rem auto 0;
+  padding: 0.85rem 1.1rem;
+  border: 1.5px dashed rgba(217, 78, 112, 0.28);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 247, 218, 0.92), rgba(255, 236, 242, 0.9));
+  box-shadow: 0 14px 28px -24px rgba(130, 70, 90, 0.5);
+  color: var(--ink-soft);
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.extra-surprise-note[hidden] {
+  display: none;
+}
+
 /* ---------- surprise dialog ---------- */
 
 .surprise-dialog {
@@ -2390,6 +2368,15 @@ h2 {
   }
 }
 
+@keyframes skyGlow {
+  from {
+    transform: translate3d(-1.5%, -1%, 0) scale(0.98);
+  }
+  to {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+  }
+}
+
 @keyframes floaty {
   0%,
   100% {
@@ -2688,6 +2675,475 @@ h2 {
   }
 }
 
+/* ---------- cartoon intermission ---------- */
+
+.cartoon-section {
+  padding-top: clamp(6px, 2vw, 22px);
+  padding-bottom: clamp(44px, 7vw, 84px);
+}
+
+.cartoon-frame {
+  width: min(980px, 100%);
+  margin: 0 auto;
+}
+
+.cartoon-scene {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1.5px solid rgba(71, 43, 56, 0.12);
+  border-radius: clamp(22px, 3.6vw, 40px);
+  background: #ffe7f0;
+  box-shadow:
+    0 30px 60px -36px rgba(130, 70, 90, 0.5),
+    inset 0 1px 0 #fff;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.4s ease;
+}
+
+.cartoon-scene:hover {
+  box-shadow:
+    0 38px 74px -34px rgba(217, 78, 112, 0.48),
+    inset 0 1px 0 #fff;
+}
+
+.cartoon-scene:focus-visible {
+  outline: 3px solid var(--berry);
+  outline-offset: 4px;
+}
+
+.cartoon-scene::after {
+  content: "";
+  position: absolute;
+  inset: clamp(6px, 1.2vw, 11px);
+  border: 1.5px dashed rgba(217, 78, 112, 0.14);
+  border-radius: clamp(16px, 2.8vw, 32px);
+  pointer-events: none;
+}
+
+.cartoon-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cartoon-badge {
+  position: absolute;
+  right: clamp(14px, 2vw, 22px);
+  bottom: clamp(12px, 2vw, 20px);
+  padding: 0.35rem 0.85rem;
+  border: 1.5px solid rgba(71, 43, 56, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 253, 251, 0.82);
+  box-shadow: 0 6px 16px -10px rgba(71, 43, 56, 0.5);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.cartoon-badge span {
+  color: var(--pink-hot);
+}
+
+.cartoon-scene.is-dancing .cartoon-badge {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.cartoon-hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cartoon-heart {
+  position: absolute;
+  bottom: var(--y, 30%);
+  left: var(--x, 50%);
+  color: var(--c, #ff6f91);
+  font-size: var(--size, 1.1rem);
+  line-height: 1;
+  opacity: 0;
+  animation: cartoonHeartRise var(--dur, 1.5s) ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.cartoon-sun-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cartoonSunSpin 30s linear infinite;
+}
+
+.cartoon-sun-eye,
+.cartoon-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cartoonBlink 4.8s ease-in-out infinite;
+}
+
+.cartoon-cloud--a {
+  animation: cartoonCloudA 10s ease-in-out infinite alternate;
+}
+
+.cartoon-cloud--b {
+  animation: cartoonCloudB 13s ease-in-out infinite alternate;
+}
+
+.cartoon-tree {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cartoonTreeSway 6s ease-in-out infinite;
+}
+
+.cartoon-tree--b {
+  animation-duration: 7.4s;
+  animation-delay: -2s;
+}
+
+.cartoon-girl {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cartoonBob 2.8s ease-in-out infinite;
+}
+
+.cartoon-wave-arm {
+  transform-box: fill-box;
+  transform-origin: 8% 92%;
+  animation: cartoonWave 2.4s ease-in-out infinite;
+}
+
+.cartoon-arm--rest {
+  transform-box: fill-box;
+  transform-origin: 10% 10%;
+  animation: cartoonRestSway 3.4s ease-in-out infinite;
+}
+
+.cartoon-balloon {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cartoonBalloonSway 4.2s ease-in-out infinite;
+}
+
+.cartoon-bubble {
+  transform-box: fill-box;
+  transform-origin: 20% 100%;
+  animation: cartoonBubble 3.6s ease-in-out infinite;
+}
+
+.cartoon-bunny {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cartoonBunnyBob 3.2s ease-in-out infinite;
+}
+
+.cartoon-bunny-ear--l {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cartoonEarL 3.6s ease-in-out infinite;
+}
+
+.cartoon-bunny-ear--r {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cartoonEarR 4s ease-in-out infinite;
+}
+
+.cartoon-butterfly {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cartoonFlit 7s ease-in-out infinite;
+}
+
+.cartoon-flower {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cartoonFlowerSway 4.4s ease-in-out infinite;
+}
+
+.cartoon-flower--b {
+  animation-duration: 5.6s;
+  animation-delay: -1.6s;
+}
+
+.cartoon-confetti {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cartoonConfettiFloat 6s ease-in-out infinite;
+}
+
+.cartoon-confetti--2 {
+  animation-duration: 7.5s;
+  animation-delay: -2s;
+}
+
+.cartoon-confetti--3 {
+  animation-duration: 5s;
+  animation-delay: -3s;
+}
+
+.cartoon-scene.is-dancing .cartoon-girl {
+  animation: cartoonJump 0.62s cubic-bezier(0.36, 0.07, 0.19, 0.97) 3;
+}
+
+.cartoon-scene.is-dancing .cartoon-wave-arm {
+  animation: cartoonWave 0.32s ease-in-out 6;
+}
+
+.cartoon-scene.is-dancing .cartoon-bunny {
+  animation: cartoonBunnyHop 0.5s ease-in-out 4;
+}
+
+.cartoon-scene.is-dancing .cartoon-balloon {
+  animation: cartoonBalloonBounce 0.62s ease-in-out 3;
+}
+
+@keyframes cartoonSunSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cartoonCloudA {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(20px);
+  }
+}
+
+@keyframes cartoonCloudB {
+  from {
+    transform: translateX(12px);
+  }
+  to {
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes cartoonBlink {
+  0%,
+  38%,
+  46%,
+  100% {
+    transform: scaleY(1);
+  }
+  42% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes cartoonBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.4deg);
+  }
+}
+
+@keyframes cartoonWave {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-24deg);
+  }
+}
+
+@keyframes cartoonRestSway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes cartoonBalloonSway {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-4px);
+  }
+}
+
+@keyframes cartoonBubble {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes cartoonBunnyBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes cartoonEarL {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes cartoonEarR {
+  0%,
+  100% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes cartoonFlit {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+  25% {
+    transform: translate(-16px, -12px) rotate(4deg);
+  }
+  50% {
+    transform: translate(-6px, -24px) rotate(-3deg);
+  }
+  75% {
+    transform: translate(10px, -10px) rotate(5deg);
+  }
+}
+
+@keyframes cartoonFlowerSway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes cartoonTreeSway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes cartoonConfettiFloat {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    opacity: 0.55;
+    transform: translateY(-14px) rotate(140deg);
+  }
+}
+
+@keyframes cartoonJump {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-24px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  72% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes cartoonBunnyHop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-18px);
+  }
+  70% {
+    transform: translateY(0);
+  }
+  85% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes cartoonBalloonBounce {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-10px);
+  }
+}
+
+@keyframes cartoonHeartRise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.6) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-12px - var(--rise, 90px))) scale(1.1) rotate(var(--rot, 10deg));
+  }
+}
+
+@media (max-width: 620px) {
+  .cartoon-badge {
+    display: none;
+  }
+
+  .cartoon-scene::after {
+    inset: 6px;
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 950px) {
@@ -2718,10 +3174,6 @@ h2 {
     transform: rotate(90deg);
   }
 
-  .reason-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .letter {
     transform: none;
   }
@@ -2745,15 +3197,6 @@ h2 {
 
   .hero-actions .btn {
     flex: 1 1 auto;
-  }
-
-  .reason-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .reason-card {
-    padding: 1.4rem 1.4rem 1.3rem;
   }
 
   .letter {

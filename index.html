@@ -91,6 +91,267 @@
       </div>
     </section>
 
+    <section class="section cartoon-section" id="cartoon" aria-labelledby="cartoon-title">
+      <div class="section-head">
+        <p class="eyebrow">intermission, drawn by hand</p>
+        <h2 id="cartoon-title">The tiniest birthday parade</h2>
+        <p class="section-sub">A little cartoon meadow, animated just for you. Tap it — she and her bunny love an audience.</p>
+      </div>
+
+      <div class="cartoon-frame reveal">
+        <button class="cartoon-scene" id="cartoon-scene" type="button" aria-label="Play the cartoon: make the girl and her bunny dance">
+          <svg class="cartoon-svg" viewBox="0 0 880 500" role="presentation" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="cartoon-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFE5EF" />
+                <stop offset="58%" stop-color="#FFDCEA" />
+                <stop offset="100%" stop-color="#EDE2FF" />
+              </linearGradient>
+              <linearGradient id="cartoon-hill-back" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#D9F1E4" />
+                <stop offset="100%" stop-color="#C6EBD9" />
+              </linearGradient>
+            </defs>
+
+            <rect width="880" height="500" fill="url(#cartoon-sky)" />
+
+            <!-- sun -->
+            <g transform="translate(92 92)">
+              <g class="cartoon-sun-rays">
+                <path d="M0 -46 v-14 M0 46 v14 M-46 0 h-14 M46 0 h14 M-33 -33 l-10 -10 M33 33 l10 10 M-33 33 l-10 10 M33 -33 l10 10" stroke="#F2B233" stroke-width="6" stroke-linecap="round" opacity="0.65" />
+              </g>
+              <circle r="35" fill="#FFDF8E" stroke="#472B38" stroke-opacity="0.14" stroke-width="3" />
+              <circle r="25" fill="#FFEBB5" />
+              <ellipse class="cartoon-sun-eye" cx="-9" cy="-3" rx="3" ry="4" fill="#472B38" />
+              <ellipse class="cartoon-sun-eye" cx="9" cy="-3" rx="3" ry="4" fill="#472B38" />
+              <path d="M-7 8 q 7 7 14 0" stroke="#B97A2A" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            </g>
+
+            <!-- drifting clouds -->
+            <g transform="translate(700 86)">
+              <g class="cartoon-cloud cartoon-cloud--b">
+                <ellipse cx="0" cy="0" rx="46" ry="24" fill="#FFFDFB" opacity="0.9" />
+                <ellipse cx="40" cy="7" rx="34" ry="18" fill="#FFFDFB" opacity="0.9" />
+                <ellipse cx="-38" cy="8" rx="28" ry="16" fill="#FFFDFB" opacity="0.9" />
+              </g>
+            </g>
+            <g transform="translate(176 196)">
+              <g class="cartoon-cloud cartoon-cloud--a">
+                <ellipse cx="0" cy="0" rx="34" ry="18" fill="#FFFDFB" opacity="0.82" />
+                <ellipse cx="28" cy="5" rx="24" ry="13" fill="#FFFDFB" opacity="0.82" />
+                <ellipse cx="-26" cy="6" rx="20" ry="12" fill="#FFFDFB" opacity="0.82" />
+              </g>
+            </g>
+
+            <!-- rolling hills -->
+            <path d="M0 358 Q 170 298 348 344 T 700 338 Q 800 316 880 338 V500 H0 Z" fill="url(#cartoon-hill-back)" />
+            <path d="M0 408 Q 220 356 438 400 T 880 386 V500 H0 Z" fill="#BCE8D3" />
+            <path d="M0 444 Q 220 418 442 438 T 880 426 V500 H0 Z" fill="#A8E6D1" />
+
+            <!-- little trees -->
+            <g transform="translate(118 372)">
+              <rect x="-7" y="-30" width="14" height="48" rx="7" fill="#B98B6E" />
+              <g class="cartoon-tree">
+                <circle cx="0" cy="-54" r="34" fill="#8FD5B6" stroke="#472B38" stroke-opacity="0.14" stroke-width="3" />
+                <circle cx="-22" cy="-40" r="22" fill="#A7E2C7" />
+                <circle cx="24" cy="-44" r="24" fill="#7FC9A7" />
+              </g>
+            </g>
+            <g transform="translate(788 362)">
+              <rect x="-6" y="-26" width="12" height="42" rx="6" fill="#B98B6E" />
+              <g class="cartoon-tree cartoon-tree--b">
+                <circle cx="0" cy="-48" r="30" fill="#8FD5B6" stroke="#472B38" stroke-opacity="0.14" stroke-width="3" />
+                <circle cx="-20" cy="-36" r="19" fill="#A7E2C7" />
+                <circle cx="21" cy="-40" r="21" fill="#7FC9A7" />
+              </g>
+            </g>
+
+            <!-- confetti -->
+            <g transform="translate(520 62)"><rect class="cartoon-confetti cartoon-confetti--1" width="9" height="14" rx="2" fill="#FF6F91" /></g>
+            <g transform="translate(640 142)"><circle class="cartoon-confetti cartoon-confetti--2" r="5" fill="#FFDF8E" /></g>
+            <g transform="translate(300 92)"><rect class="cartoon-confetti cartoon-confetti--3" width="8" height="12" rx="2" fill="#B79CED" /></g>
+            <g transform="translate(760 250)"><circle class="cartoon-confetti cartoon-confetti--2" r="4" fill="#FF9DB8" /></g>
+            <g transform="translate(250 320)"><rect class="cartoon-confetti cartoon-confetti--1" width="7" height="11" rx="2" fill="#A8E6D1" /></g>
+            <g transform="translate(690 336)"><circle class="cartoon-confetti cartoon-confetti--3" r="4.5" fill="#FFDF8E" /></g>
+
+            <!-- speech bubble -->
+            <g transform="translate(400 96)">
+              <g class="cartoon-bubble">
+                <path d="M22 0 H196 Q 218 0 218 22 V52 Q 218 74 196 74 H92 L64 98 L66 74 H22 Q 0 74 0 52 V22 Q 0 0 22 0 Z" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.16" stroke-width="3" />
+                <text x="109" y="49" text-anchor="middle" font-family="Caveat, cursive" font-size="35" font-weight="700" fill="#D94E70">happy birthday!</text>
+                <path d="M-6 10 l 5 -9 l 5 9" fill="none" stroke="#FFDF8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- the birthday girl -->
+            <ellipse cx="330" cy="452" rx="98" ry="13" fill="#472B38" opacity="0.12" />
+            <g transform="translate(330 0)">
+              <!-- balloon on a string -->
+              <g transform="translate(-132 156)">
+                <path d="M0 46 Q 34 140 66 192" stroke="#472B38" stroke-opacity="0.4" stroke-width="2.5" fill="none" />
+                <g class="cartoon-balloon">
+                  <ellipse cx="0" cy="0" rx="32" ry="40" fill="#FF6F91" stroke="#472B38" stroke-opacity="0.16" stroke-width="3" />
+                  <path d="M-7 38 L0 50 L7 38 Z" fill="#E85B7F" />
+                  <ellipse cx="-10" cy="-13" rx="8" ry="13" fill="#FFC2D1" opacity="0.8" transform="rotate(-22 -10 -13)" />
+                </g>
+              </g>
+
+              <g class="cartoon-girl">
+                <!-- legs and shoes -->
+                <rect x="-38" y="376" width="24" height="66" rx="12" fill="#F8C9AD" />
+                <rect x="14" y="376" width="24" height="66" rx="12" fill="#F8C9AD" />
+                <rect x="-38" y="416" width="24" height="16" rx="8" fill="#FFFDFB" />
+                <rect x="14" y="416" width="24" height="16" rx="8" fill="#FFFDFB" />
+                <rect x="-48" y="430" width="38" height="18" rx="9" fill="#D94E70" stroke="#472B38" stroke-opacity="0.14" stroke-width="2" />
+                <rect x="10" y="430" width="38" height="18" rx="9" fill="#D94E70" stroke="#472B38" stroke-opacity="0.14" stroke-width="2" />
+
+                <!-- dress -->
+                <path d="M-50 294 Q 0 278 50 294 L 68 392 Q 0 414 -68 392 Z" fill="#FF8FB0" stroke="#472B38" stroke-opacity="0.18" stroke-width="3" stroke-linejoin="round" />
+                <circle cx="-34" cy="344" r="5" fill="#FFFDFB" opacity="0.7" />
+                <circle cx="0" cy="320" r="5" fill="#FFFDFB" opacity="0.7" />
+                <circle cx="30" cy="356" r="5" fill="#FFFDFB" opacity="0.7" />
+                <circle cx="-4" cy="376" r="5" fill="#FFFDFB" opacity="0.7" />
+                <circle cx="40" cy="326" r="5" fill="#FFFDFB" opacity="0.7" />
+                <circle cx="-26" cy="310" r="5" fill="#FFFDFB" opacity="0.7" />
+                <path d="M-24 292 Q 0 310 24 292" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.12" stroke-width="2" />
+                <path d="M-46 334 Q 0 348 46 334" stroke="#FFFDFB" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.55" />
+
+                <!-- hair and face -->
+                <path d="M-56 258 Q -70 168 0 158 Q 70 168 56 258 L 66 330 Q 48 346 36 322 L 30 238 L -30 238 L -34 322 Q -46 346 -66 330 Z" fill="#4B2C36" stroke="#3B2129" stroke-width="3" stroke-linejoin="round" />
+                <circle cx="0" cy="236" r="54" fill="#FFD8BE" stroke="#472B38" stroke-opacity="0.18" stroke-width="3" />
+                <path d="M-52 224 Q -48 176 0 174 Q 48 176 52 224 Q 36 208 22 220 Q 8 200 -8 220 Q -26 206 -52 224 Z" fill="#4B2C36" />
+                <path d="M-30 186 Q -8 176 14 184" stroke="#6C4550" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7" />
+
+                <g transform="translate(40 178) rotate(-16)">
+                  <path d="M0 0 Q -22 -18 -28 -4 Q -32 12 0 4 Z" fill="#FF6F91" stroke="#472B38" stroke-opacity="0.16" stroke-width="2" />
+                  <path d="M0 0 Q 22 -18 28 -4 Q 32 12 0 4 Z" fill="#FF6F91" stroke="#472B38" stroke-opacity="0.16" stroke-width="2" />
+                  <circle r="7" fill="#FF9DB8" stroke="#472B38" stroke-opacity="0.16" stroke-width="2" />
+                </g>
+
+                <ellipse cx="-40" cy="262" rx="10" ry="5.5" fill="#FF9DB8" opacity="0.5" />
+                <ellipse cx="40" cy="262" rx="10" ry="5.5" fill="#FF9DB8" opacity="0.5" />
+
+                <g class="cartoon-glasses">
+                  <circle cx="-22" cy="240" r="17" fill="#FFFDFB" fill-opacity="0.18" stroke="#6E4B5A" stroke-width="3" />
+                  <circle cx="22" cy="240" r="17" fill="#FFFDFB" fill-opacity="0.18" stroke="#6E4B5A" stroke-width="3" />
+                  <path d="M-5 240 Q 0 235 5 240" stroke="#6E4B5A" stroke-width="3" fill="none" stroke-linecap="round" />
+                  <path d="M-39 238 L-52 234 M39 238 L52 234" stroke="#6E4B5A" stroke-width="3" stroke-linecap="round" />
+                </g>
+                <ellipse class="cartoon-eye" cx="-22" cy="240" rx="4.5" ry="6.5" fill="#472B38" />
+                <ellipse class="cartoon-eye" cx="22" cy="240" rx="4.5" ry="6.5" fill="#472B38" />
+                <circle cx="-23" cy="238" r="1.6" fill="#FFFDFB" />
+                <circle cx="21" cy="238" r="1.6" fill="#FFFDFB" />
+                <path d="M-31 214 q 9 -5 18 0" stroke="#4B2C36" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M13 214 q 9 -5 18 0" stroke="#4B2C36" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M-2 253 q 2 3 4 0" stroke="#E0A084" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                <path d="M-10 264 Q 0 277 10 264 Z" fill="#C2455F" />
+                <path d="M-5 270 Q 0 274 5 270" fill="#FF9DB8" />
+
+                <!-- arms (above the hair so the balloon hand stays visible) -->
+                <g class="cartoon-arm cartoon-arm--rest">
+                  <path d="M-44 298 Q -66 322 -66 344" fill="none" stroke="#F8C9AD" stroke-width="18" stroke-linecap="round" />
+                  <circle cx="-66" cy="348" r="10" fill="#F8C9AD" />
+                </g>
+                <g class="cartoon-wave-arm">
+                  <path d="M44 298 Q 66 300 74 274" fill="none" stroke="#F8C9AD" stroke-width="18" stroke-linecap="round" />
+                  <circle cx="76" cy="268" r="10" fill="#F8C9AD" />
+                  <path d="M82 262 l 8 -6 M84 270 l 9 -2" stroke="#F8C9AD" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </g>
+            </g>
+
+            <!-- the bunny -->
+            <g transform="translate(632 0)">
+              <ellipse cx="0" cy="454" rx="64" ry="11" fill="#472B38" opacity="0.12" />
+              <g class="cartoon-bunny">
+                <circle cx="-52" cy="400" r="14" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.14" stroke-width="2" />
+                <g class="cartoon-bunny-ear cartoon-bunny-ear--l">
+                  <ellipse cx="-19" cy="250" rx="13" ry="42" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.16" stroke-width="3" transform="rotate(-12 -19 250)" />
+                  <ellipse cx="-19" cy="250" rx="6" ry="31" fill="#FFB9CB" transform="rotate(-12 -19 250)" />
+                </g>
+                <g class="cartoon-bunny-ear cartoon-bunny-ear--r">
+                  <ellipse cx="19" cy="250" rx="13" ry="42" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.16" stroke-width="3" transform="rotate(12 19 250)" />
+                  <ellipse cx="19" cy="250" rx="6" ry="31" fill="#FFB9CB" transform="rotate(12 19 250)" />
+                </g>
+                <ellipse cx="0" cy="378" rx="52" ry="62" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.16" stroke-width="3" />
+                <ellipse cx="0" cy="392" rx="32" ry="38" fill="#FFE3EC" opacity="0.9" />
+                <ellipse cx="-30" cy="438" rx="21" ry="11" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.12" stroke-width="2" />
+                <ellipse cx="30" cy="438" rx="21" ry="11" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.12" stroke-width="2" />
+                <circle cx="0" cy="304" r="46" fill="#FFFDFB" stroke="#472B38" stroke-opacity="0.16" stroke-width="3" />
+                <ellipse class="cartoon-eye" cx="-16" cy="301" rx="4" ry="5.5" fill="#472B38" />
+                <ellipse class="cartoon-eye" cx="16" cy="301" rx="4" ry="5.5" fill="#472B38" />
+                <ellipse cx="-30" cy="318" rx="8" ry="4.5" fill="#FF9DB8" opacity="0.5" />
+                <ellipse cx="30" cy="318" rx="8" ry="4.5" fill="#FF9DB8" opacity="0.5" />
+                <path d="M-6 312 L6 312 L0 319 Z" fill="#FF6F91" />
+                <path d="M0 319 q -6 7 -10 2 M0 319 q 6 7 10 2" stroke="#472B38" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                <path d="M-27 314 h-18 M-27 322 h-16 M27 314 h18 M27 322 h16" stroke="#472B38" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- butterfly -->
+            <g transform="translate(724 226)">
+              <g class="cartoon-butterfly">
+                <ellipse cx="-8" cy="-4" rx="9" ry="11" fill="#FFB3C9" transform="rotate(-22 -8 -4)" />
+                <ellipse cx="8" cy="-4" rx="9" ry="11" fill="#FF8FB0" transform="rotate(22 8 -4)" />
+                <ellipse cx="-5" cy="6" rx="6" ry="8" fill="#FFD1DE" transform="rotate(-16 -5 6)" />
+                <ellipse cx="5" cy="6" rx="6" ry="8" fill="#FFD1DE" transform="rotate(16 5 6)" />
+                <rect x="-1.5" y="-9" width="3" height="20" rx="1.5" fill="#472B38" />
+                <path d="M0 -9 q -6 -8 -11 -9 M0 -9 q 6 -8 11 -9" stroke="#472B38" stroke-width="2" fill="none" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- flowers -->
+            <g transform="translate(96 470)">
+              <g class="cartoon-flower cartoon-flower--a">
+                <path d="M0 32 Q -3 10 0 -12" stroke="#3E9E7E" stroke-width="4" fill="none" stroke-linecap="round" />
+                <ellipse cx="9" cy="12" rx="8" ry="4" fill="#7FC9A7" transform="rotate(-25 9 12)" />
+                <circle cx="0" cy="-20" r="8" fill="#FFDF8E" />
+                <circle cx="-11" cy="-26" r="7" fill="#FFDF8E" />
+                <circle cx="11" cy="-26" r="7" fill="#FFDF8E" />
+                <circle cx="0" cy="-32" r="7" fill="#FFDF8E" />
+                <circle cx="0" cy="-24" r="4.5" fill="#FF6F91" />
+              </g>
+            </g>
+            <g transform="translate(206 486)">
+              <g class="cartoon-flower cartoon-flower--b">
+                <path d="M0 26 Q 3 8 0 -10" stroke="#3E9E7E" stroke-width="4" fill="none" stroke-linecap="round" />
+                <ellipse cx="-8" cy="8" rx="7" ry="3.5" fill="#7FC9A7" transform="rotate(24 -8 8)" />
+                <circle cx="0" cy="-16" r="7" fill="#FF9DB8" />
+                <circle cx="-9" cy="-22" r="6" fill="#FF9DB8" />
+                <circle cx="9" cy="-22" r="6" fill="#FF9DB8" />
+                <circle cx="0" cy="-26" r="6" fill="#FF9DB8" />
+                <circle cx="0" cy="-20" r="4" fill="#FFFDFB" />
+              </g>
+            </g>
+            <g transform="translate(738 482)">
+              <g class="cartoon-flower cartoon-flower--a">
+                <path d="M0 28 Q -3 8 0 -12" stroke="#3E9E7E" stroke-width="4" fill="none" stroke-linecap="round" />
+                <ellipse cx="9" cy="10" rx="7" ry="3.5" fill="#7FC9A7" transform="rotate(-25 9 10)" />
+                <circle cx="0" cy="-20" r="7.5" fill="#C6B2F2" />
+                <circle cx="-10" cy="-26" r="6.5" fill="#C6B2F2" />
+                <circle cx="10" cy="-26" r="6.5" fill="#C6B2F2" />
+                <circle cx="0" cy="-31" r="6.5" fill="#C6B2F2" />
+                <circle cx="0" cy="-23" r="4" fill="#FFFDFB" />
+              </g>
+            </g>
+            <g transform="translate(830 466)">
+              <g class="cartoon-flower cartoon-flower--b">
+                <path d="M0 26 Q 3 8 0 -10" stroke="#3E9E7E" stroke-width="4" fill="none" stroke-linecap="round" />
+                <circle cx="0" cy="-16" r="7" fill="#FFDF8E" />
+                <circle cx="-9" cy="-22" r="6" fill="#FFDF8E" />
+                <circle cx="9" cy="-22" r="6" fill="#FFDF8E" />
+                <circle cx="0" cy="-26" r="6" fill="#FFDF8E" />
+                <circle cx="0" cy="-20" r="4" fill="#FF6F91" />
+              </g>
+            </g>
+          </svg>
+          <span class="cartoon-hearts" id="cartoon-hearts" aria-hidden="true"></span>
+          <span class="cartoon-badge" aria-hidden="true">tap to dance <span>✦</span></span>
+        </button>
+        <p class="sr-only" id="cartoon-status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section class="section age-count" id="age-count" aria-labelledby="age-count-title">
       <div class="age-count-card reveal" id="age-count-card">
         <span class="age-count-doodle age-count-doodle--heart" aria-hidden="true">♡</span>
@@ -135,47 +396,6 @@
         <p class="secret-copy">Here's the part I almost didn't write down: you make ordinary life feel like a celebration. Every quiet Tuesday, every silly plan, every version of you — I'm so glad it's you. Happy birthday, favorite human. ♡</p>
         <p class="secret-sign">— always, your biggest fan</p>
       </aside>
-    </section>
-
-    <section class="section reasons" aria-labelledby="reasons-title">
-      <div class="section-head">
-        <p class="eyebrow">certified birthday facts</p>
-        <h2 id="reasons-title">A few of the million reasons</h2>
-        <p class="section-sub">Why today should honestly be an international holiday.</p>
-      </div>
-
-      <ul class="reason-grid">
-        <li class="reason-card" style="--card-bg:#FFE3EC; --rot:-1.4deg;">
-          <span class="reason-emoji" aria-hidden="true">😄</span>
-          <h3>that laugh</h3>
-          <p>It's the soundtrack of a good day. Instant serotonin, zero side effects.</p>
-        </li>
-        <li class="reason-card" style="--card-bg:#EDE4FF; --rot:1.2deg;">
-          <span class="reason-emoji" aria-hidden="true">💗</span>
-          <h3>that heart</h3>
-          <p>Softer than the frosting and somehow even bigger than the cake.</p>
-        </li>
-        <li class="reason-card" style="--card-bg:#FFF0C9; --rot:-0.8deg;">
-          <span class="reason-emoji" aria-hidden="true">🌷</span>
-          <h3>the little things</h3>
-          <p>You notice tiny details and make the whole world feel more interesting.</p>
-        </li>
-        <li class="reason-card" style="--card-bg:#DFF6EE; --rot:1.5deg;">
-          <span class="reason-emoji" aria-hidden="true">🫂</span>
-          <h3>the hugs</h3>
-          <p>Scientifically proven* to fix approximately everything. <em>(*by me)</em></p>
-        </li>
-        <li class="reason-card" style="--card-bg:#FFE5D5; --rot:-1.1deg;">
-          <span class="reason-emoji" aria-hidden="true">🤪</span>
-          <h3>the silly side</h3>
-          <p>Nobody does a 2 a.m. laugh spiral quite like you.</p>
-        </li>
-        <li class="reason-card" style="--card-bg:#DDEEFF; --rot:0.9deg;">
-          <span class="reason-emoji" aria-hidden="true">🌟</span>
-          <h3>being you</h3>
-          <p>One of one. The world couldn't handle a sequel.</p>
-        </li>
-      </ul>
     </section>
 
     <section class="section photo-section" id="memories" aria-labelledby="memories-title">
@@ -448,6 +668,12 @@
           <span class="gift-box-bow" aria-hidden="true">🎀</span>
           <span class="gift-box-label">open me</span>
         </button>
+        <div class="extra-surprise">
+          <button class="btn btn--ghost btn--small" id="extra-surprise-button" type="button" aria-controls="extra-surprise-note" aria-expanded="false">
+            Reveal another tiny surprise <span aria-hidden="true">✨</span>
+          </button>
+          <p class="extra-surprise-note" id="extra-surprise-note" aria-live="polite" hidden></p>
+        </div>
       </div>
     </section>
   </main>
