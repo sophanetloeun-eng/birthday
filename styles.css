@@ -119,11 +119,15 @@ button {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-image: radial-gradient(rgba(71, 43, 56, 0.1) 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-image:
+    radial-gradient(rgba(71, 43, 56, 0.1) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.9) 1.5px, transparent 2px);
+  background-size: 26px 26px, 91px 83px;
+  background-position: 0 0, 14px 21px;
   opacity: 0.3;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
   mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
+  animation: skyStars 34s ease-in-out infinite alternate;
 }
 
 .sky::after {
@@ -219,6 +223,46 @@ button {
   font-size: 1rem;
   color: var(--pink);
   animation-delay: -5s;
+}
+
+.floaty--6 {
+  left: 28%;
+  top: 54%;
+  font-size: 1.5rem;
+  color: var(--mint);
+  animation-delay: -3s;
+}
+
+.floaty--7 {
+  right: 28%;
+  top: 68%;
+  font-size: 2.2rem;
+  color: var(--peach);
+  animation-delay: -6s;
+}
+
+.floaty--8 {
+  right: 36%;
+  top: 14%;
+  font-size: 1.2rem;
+  color: var(--lilac);
+  animation-delay: -7s;
+}
+
+.floaty--9 {
+  left: 40%;
+  bottom: 8%;
+  font-size: 0.9rem;
+  color: var(--butter);
+  animation-delay: -2.5s;
+}
+
+.floaty--10 {
+  right: 43%;
+  top: 47%;
+  font-size: 0.85rem;
+  color: var(--pink-hot);
+  animation-delay: -4.5s;
 }
 
 .confetti {
@@ -2453,6 +2497,17 @@ h2 {
   }
 }
 
+@keyframes skyStars {
+  from {
+    background-position: 0 0, 14px 21px;
+    opacity: 0.2;
+  }
+  to {
+    background-position: 0 0, 105px 92px;
+    opacity: 0.38;
+  }
+}
+
 @keyframes floaty {
   0%,
   100% {
@@ -3408,6 +3463,11 @@ h2 {
   }
 
   .floaty--5 {
+    display: none;
+  }
+
+  .floaty--9,
+  .floaty--10 {
     display: none;
   }
 }

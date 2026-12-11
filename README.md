@@ -1,6 +1,6 @@
 # cutie's big day 🎂
 
-A self-contained, single-page birthday website: a pastel cake with blow-out candles, a hand-drawn cartoon meadow that dances when tapped, a hand-written letter with a secret compartment, an animated photo-card carousel, six pop-able wish balloons, a scratch-off fortune, a hug button, a wrapped surprise, confetti, and a browser-generated music-box version of "Happy Birthday."
+A self-contained, single-page birthday website: a pastel cake with blow-out candles, drifting pastel glows and twinkling sky details, a hand-drawn cartoon meadow that dances when tapped, a hand-written letter with a secret compartment, an animated photo-card carousel, six pop-able wish balloons, a scratch-off fortune, a hug button, a wrapped surprise, confetti, and a browser-generated music-box version of "Happy Birthday."
 
 No frameworks, no build step, and no third-party images or audio — just three main files, your local photos, and a few secrets.
 
